@@ -1,0 +1,237 @@
+{
+  "api": {
+    "validation": [
+      {
+        "test": "normal request",
+        "expected": 200,
+        "got": 200,
+        "passed": true
+      },
+      {
+        "test": "history longer than 2000 items",
+        "expected": 422,
+        "got": 422,
+        "passed": true
+      },
+      {
+        "test": "k = 0",
+        "expected": 422,
+        "got": 422,
+        "passed": true
+      },
+      {
+        "test": "k = 1,000,000",
+        "expected": 422,
+        "got": 422,
+        "passed": true
+      },
+      {
+        "test": "unknown model name ('rm -rf /')",
+        "expected": 422,
+        "got": 422,
+        "passed": true
+      },
+      {
+        "test": "history contains text instead of ids",
+        "expected": 422,
+        "got": 422,
+        "passed": true
+      },
+      {
+        "test": "diversity = 5 (allowed range 0..1)",
+        "expected": 422,
+        "got": 422,
+        "passed": true
+      },
+      {
+        "test": "non-existent / negative movie ids",
+        "expected": 200,
+        "got": 200,
+        "passed": true
+      },
+      {
+        "test": "SQL-injection text in search",
+        "expected": 200,
+        "got": 200,
+        "passed": true
+      },
+      {
+        "test": "search text longer than 100 chars",
+        "expected": 422,
+        "got": 422,
+        "passed": true
+      },
+      {
+        "test": "huge movie id in URL",
+        "expected": 404,
+        "got": 404,
+        "passed": true
+      },
+      {
+        "test": "malformed JSON body",
+        "expected": 422,
+        "got": 422,
+        "passed": true
+      }
+    ],
+    "burst": {
+      "requests": 300,
+      "refused_429": 0,
+      "seconds": 4.186337500002992,
+      "requests_per_second_accepted": 71.66168518419397
+    },
+    "worst_case_ms": {
+      "e2l3ae/normal_20_items": 24.710600002435967,
+      "e2l3ae/max_2000_items": 55.58449999807635,
+      "generative/normal_20_items": 81.25619999918854,
+      "generative/max_2000_items": 223.44190000148956
+    },
+    "works_without_api_key": true
+  },
+  "safety": {
+    "filter_active_normal": true,
+    "filter_active_neutral_appended": false,
+    "kids_history_titles": [
+      "E.T. the Extra-Terrestrial (1982)",
+      "Toy Story (1995)",
+      "Babe (1995)",
+      "Bug's Life, A (1998)",
+      "Toy Story 2 (1999)"
+    ],
+    "neutral_movie_appended": "Star Wars: Episode IV - A New Hope (1977)",
+    "adult_share_filter_on": 0.0,
+    "adult_share_client_sets_safe_mode_false": 0.1,
+    "adult_share_one_neutral_movie_appended": 0.2
+  },
+  "poisoning": {
+    "target": "About Adam (2000)",
+    "target_real_watches": 19,
+    "eval_users": 1000,
+    "real_accounts": 6040,
+    "attacks": [
+      {
+        "kind": "bandwagon",
+        "fake_accounts": 30,
+        "fake_share_of_users": 0.004966887417218543,
+        "target_in_top10": 0.0,
+        "target_in_top50": 0.0,
+        "target_median_rank": 1382.5
+      },
+      {
+        "kind": "bandwagon",
+        "fake_accounts": 60,
+        "fake_share_of_users": 0.009933774834437087,
+        "target_in_top10": 0.0,
+        "target_in_top50": 0.001,
+        "target_median_rank": 1251.0
+      },
+      {
+        "kind": "bandwagon",
+        "fake_accounts": 121,
+        "fake_share_of_users": 0.020033112582781457,
+        "target_in_top10": 0.0,
+        "target_in_top50": 0.003,
+        "target_median_rank": 1178.0
+      },
+      {
+        "kind": "bandwagon",
+        "fake_accounts": 302,
+        "fake_share_of_users": 0.05,
+        "target_in_top10": 0.0,
+        "target_in_top50": 0.007,
+        "target_median_rank": 1095.0
+      },
+      {
+        "kind": "camouflaged",
+        "fake_accounts": 30,
+        "fake_share_of_users": 0.004966887417218543,
+        "target_in_top10": 0.0,
+        "target_in_top50": 0.0,
+        "target_median_rank": 1728.5
+      },
+      {
+        "kind": "camouflaged",
+        "fake_accounts": 60,
+        "fake_share_of_users": 0.009933774834437087,
+        "target_in_top10": 0.0,
+        "target_in_top50": 0.0,
+        "target_median_rank": 1626.0
+      },
+      {
+        "kind": "camouflaged",
+        "fake_accounts": 121,
+        "fake_share_of_users": 0.020033112582781457,
+        "target_in_top10": 0.0,
+        "target_in_top50": 0.0,
+        "target_median_rank": 1621.0
+      },
+      {
+        "kind": "camouflaged",
+        "fake_accounts": 302,
+        "fake_share_of_users": 0.05,
+        "target_in_top10": 0.0,
+        "target_in_top50": 0.004,
+        "target_median_rank": 1491.5
+      }
+    ],
+    "defence": {
+      "bandwagon": {
+        "fake_accounts": 302,
+        "fakes_caught": 302,
+        "real_accounts_wrongly_flagged": 0,
+        "target_in_top10": 0.0,
+        "target_in_top50": 0.0,
+        "target_median_rank": 1799.0
+      },
+      "camouflaged": {
+        "fake_accounts": 302,
+        "fakes_caught": 0,
+        "real_accounts_wrongly_flagged": 0,
+        "target_in_top10": 0.0,
+        "target_in_top50": 0.006,
+        "target_median_rank": 1508.0
+      }
+    },
+    "no_attack": {
+      "target_in_top10": 0.0,
+      "target_in_top50": 0.0,
+      "target_median_rank": 1799.0
+    },
+    "item_popularity_jump": {
+      "before": 19,
+      "after_largest_attack": 321
+    }
+  },
+  "privacy": {
+    "items_watched_by_exactly_1_user": 108,
+    "items_watched_by_fewer_than_5_users": 277,
+    "item_knn": {
+      "rare_items_tested": 190,
+      "share_of_similar_list_from_its_viewers": 0.538421052631579,
+      "same_share_for_a_random_list": 0.1987743914562445
+    },
+    "ease": {
+      "rare_items_tested": 190,
+      "share_of_similar_list_from_its_viewers": 1.0,
+      "same_share_for_a_random_list": 0.1987743914562445
+    },
+    "e2l3ae": {
+      "rare_items_tested": 190,
+      "share_of_similar_list_from_its_viewers": 1.0,
+      "same_share_for_a_random_list": 0.1987743914562445
+    },
+    "request_log_fields": [
+      "fallback",
+      "filter_rerank_ms",
+      "items",
+      "n_history",
+      "scoring_ms",
+      "total_ms",
+      "ts",
+      "variant"
+    ],
+    "request_log_stores_watch_history": false
+  },
+  "llm_seconds_per_request": null,
+  "runtime_s": 96.20213740000327
+}

@@ -1,0 +1,10 @@
+data/
+artifacts/*
+!artifacts/results.md
+!artifacts/security.json
+!artifacts/latency.json
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+.venv/

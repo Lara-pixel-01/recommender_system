@@ -1,4 +1,4 @@
-data/
+/data/
 artifacts/*
 !artifacts/results.md
 !artifacts/security.json

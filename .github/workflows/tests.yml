@@ -36,3 +36,17 @@ jobs:
         with:
           name: test-results-py${{ matrix.python-version }}
           path: test-results.xml
+
+  docker:
+    needs: pytest
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Create placeholder model files
+        run: |
+          mkdir -p artifacts
+          touch artifacts/data.pkl artifacts/lae_models.npz artifacts/generative.pt
+
+      - name: Build Docker image
+        run: docker build -t movie-recsys:${{ github.sha }} .
